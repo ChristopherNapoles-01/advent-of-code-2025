@@ -2,28 +2,35 @@ use std::fs;
 use std::io::{self, BufRead, BufReader};
 
 fn readToArrayPerLine(filename: &str) -> Vec<String> {
-   let lines = read(filename);
-    let mut contents: Vec<String> = vec![];
+   let file = read(filename);
+   let mut contents: Vec<String> = vec![];
+   let lines = file.lines();
 
     for line in lines {
+        let line = line.expect("Could not read line");
         println!("{}", line);
         contents.push(line);
     }
+
+    return contents;
 }
 
 pub fn readToArrayByDelimiter(filename:&str, delimiter:char) -> Vec<String> {
-    let contents = fs::read_to_string(filename);
-    let mut splittedContents: Vec<String> = contents.split(delimiter);
-    Ok(splittedContents);
+    let contents = fs::read_to_string(filename).expect("Could not read file");
+    let mut splittedContents: Vec<String> = contents.split(delimiter)
+                                                    .map(|s| s.trim())
+                                                    .filter(|s| !s.is_empty())
+                                                    .map(String::from)
+                                                    .collect();
+    splittedContents
 }
 
-fn read(filename:&str) -> Vec<String> {
-    file = match fs::File::open(filename){
+fn read(filename:&str) -> BufReader<fs::File> {
+    let file = match fs::File::open(filename){
         Ok(file) => file,
         Err(err) => panic!("{}", err),
-    }
-    let mut file = fs::File::open(filename);
-    let reader = BufRead::new(file);
-    let lines = reader.lines();
-    
+    };
+
+    let reader = BufReader::new(file);
+    return reader;
 }
