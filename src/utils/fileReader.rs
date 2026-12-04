@@ -1,7 +1,8 @@
 use std::fs;
 use std::io::{self, BufRead, BufReader};
 
-fn readToArrayPerLine(filename: &str) -> Vec<String> {
+
+pub fn readToArrayPerLine(filename: &str) -> Vec<String> {
    let file = read(filename);
    let mut contents: Vec<String> = vec![];
    let lines = file.lines();
