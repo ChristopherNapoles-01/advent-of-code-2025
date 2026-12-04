@@ -1,5 +1,5 @@
-mod utils;
 mod day2;
+mod utils;
 
 use day2::challenge;
 
@@ -8,5 +8,8 @@ fn main() {
     // for x in data {
     //     println!("{}", x);
     // }
-    challenge::day2_test(utils::fileReader::readToArrayByDelimiter("./src/day2/test.txt", ','));
+    challenge::day2_test(utils::fileReader::readToArrayByDelimiter(
+        "./src/day2/actual.txt",
+        ',',
+    ));
 }
